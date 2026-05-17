@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - Mario Kart World</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo"><span>MK</span> Web</a>
+    <div id="estado-usuario">
+      <span id="nombre-usuario"></span>
+      <button id="btn-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- ACCESO DENEGADO -->
+  <div id="zona-denegada" style="display:none">
+    <div class="acceso-denegado">
+      <h2>🔒 Acceso denegado</h2>
+      <p>No tienes permisos para ver esta página.</p>
+      <a href="/" class="btn-volver">Volver al inicio</a>
+    </div>
+  </div>
+
+  <!-- PANEL ADMIN -->
+  <div id="zona-admin" style="display:none">
+    <main>
+
+      <h1>Panel de administración</h1>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab activo" onclick="mostrarTab('sugerencias')">Sugerencias</button>
+        <button class="tab" onclick="mostrarTab('usuarios')">Usuarios</button>
+      </div>
+
+      <!-- TAB SUGERENCIAS -->
+      <div id="tab-sugerencias" class="tab-contenido activo">
+        <h2>Sugerencias de usuarios</h2>
+        <div id="lista-sugerencias-admin"></div>
+      </div>
+
+      <!-- TAB USUARIOS -->
+      <div id="tab-usuarios" class="tab-contenido">
+        <h2>Usuarios registrados</h2>
+        <div id="lista-usuarios-admin"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

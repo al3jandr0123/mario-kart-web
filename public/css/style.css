@@ -1,0 +1,259 @@
+/* ===== VARIABLES ===== */
+:root {
+  --azul-oscuro: #0d1b2a;
+  --azul-medio: #1b2d45;
+  --azul-acento: #4d66ff;
+  --boton-nav: #5d6d8a;
+  --blanco: #ffffff;
+  --gris-texto: #a0aec0;
+  --radio: 12px;
+}
+
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ===== LAYOUT PRINCIPAL (2 columnas) ===== */
+body {
+  display: grid;
+  grid-template-columns: 50vw 50vw;
+  height: 100vh;
+  background-color: var(--azul-oscuro);
+}
+
+/* ===== COLUMNA IZQUIERDA ===== */
+.columna-izquierda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px;
+  gap: 20px;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--azul-oscuro);
+  background-image:
+    linear-gradient(rgba(77, 102, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 102, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Logo */
+.logo-placeholder {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blanco);
+  letter-spacing: 2px;
+}
+
+.logo-placeholder span {
+  color: var(--azul-acento);
+}
+
+/* ===== NAVEGACIÓN VERTICAL ===== */
+.nav-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 60px;
+}
+
+.nav-vertical button {
+  padding: 16px 28px;
+  background-color: var(--boton-nav);
+  color: var(--blanco);
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  transition: background-color 0.2s, transform 0.2s;
+  text-align: left;
+}
+
+.nav-vertical button:hover {
+  background-color: var(--azul-acento);
+  transform: skewX(-10deg) translateX(6px);
+}
+
+/* ===== REDES SOCIALES ===== */
+.redes-sociales {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  display: flex;
+  gap: 14px;
+}
+
+.redes-sociales a {
+  color: var(--gris-texto);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.redes-sociales a:hover {
+  color: var(--blanco);
+}
+
+.redes-sociales svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== COLUMNA DERECHA ===== */
+.columna-derecha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  background-image: url('/img/fondo.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Efecto blur sobre la imagen */
+.blur-overlay {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(10px);
+  background-color: rgba(13, 27, 42, 0.55);
+}
+
+/* ===== TARJETA AUTH ===== */
+.tarjeta-auth {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 85%;
+  max-width: 640px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Mitad registro */
+.mitad-registro {
+  flex: 1;
+  padding: 40px 28px;
+  background-color: #2a3a52;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Mitad login */
+.mitad-login {
+  flex: 1;
+  padding: 40px 28px;
+  background-color: var(--azul-acento);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mitad-registro h2,
+.mitad-login h2 {
+  font-size: 1.2rem;
+  color: var(--blanco);
+  font-weight: 700;
+}
+
+.mitad-registro p,
+.mitad-login p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.mitad-registro input,
+.mitad-login input {
+  width: 100%;
+  padding: 11px 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--blanco);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.mitad-registro input:focus,
+.mitad-login input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.mitad-registro input::placeholder,
+.mitad-login input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-auth {
+  width: 100%;
+  padding: 12px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background-color 0.2s;
+  margin-top: 4px;
+}
+
+.btn-auth:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 50vh 50vh;
+    height: 100vh;
+  }
+
+  .columna-izquierda {
+    height: 50vh;
+    padding: 60px 24px 24px;
+  }
+
+  .columna-derecha {
+    height: 50vh;
+  }
+
+  .tarjeta-auth {
+    flex-direction: column;
+    width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+  }
+}

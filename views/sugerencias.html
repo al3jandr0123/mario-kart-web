@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sugerencias - Mario Kart World</title>
+  <link rel="stylesheet" href="/css/sugerencias.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="/" class="logo"><span>MK</span> Web</a>
+    <nav>
+      <a href="/jugadores">Jugadores</a>
+      <a href="/mapa">Mapa</a>
+      <a href="/canales">Canales</a>
+      <a href="/sugerencias">Sugerencias</a>
+      <a href="/creditos">Créditos</a>
+    </nav>
+    <div id="estado-usuario">
+      <span id="nombre-usuario"></span>
+      <button id="btn-logout" style="display:none">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main>
+
+    <!-- SI NO ESTÁ LOGUEADO -->
+    <div id="zona-no-logueado">
+      <div class="aviso">
+        <h2>🔒 Zona privada</h2>
+        <p>Debes iniciar sesión para publicar sugerencias.</p>
+        <a href="/" class="btn-ir-login">Iniciar sesión</a>
+      </div>
+    </div>
+
+    <!-- SI ESTÁ LOGUEADO -->
+    <div id="zona-logueado" style="display:none">
+
+      <div class="formulario-box">
+        <h2>Nueva sugerencia</h2>
+        <p class="subtitulo">Comparte un vídeo o recurso con la comunidad</p>
+
+        <input
+          type="url"
+          id="input-link"
+          placeholder="Pega aquí el enlace (YouTube, Twitch...)"
+        >
+
+        <!-- PREVIEW DEL LINK -->
+        <div id="preview-container" style="display:none">
+          <iframe id="preview-iframe" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <textarea
+          id="input-descripcion"
+          placeholder="Describe brevemente el contenido..."
+          rows="3"
+        ></textarea>
+
+        <button id="btn-publicar">Publicar sugerencia</button>
+        <p id="mensaje-form"></p>
+      </div>
+
+      <!-- LISTA DE SUGERENCIAS -->
+      <div id="lista-sugerencias"></div>
+
+    </div>
+  </main>
+
+  <script src="/js/sugerencias.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pistas - Mario Kart World</title>
+  <link rel="stylesheet" href="/css/mapa.css">
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo"><span>MK</span> Web</a>
+    <nav>
+      <a href="/jugadores">Jugadores</a>
+      <a href="/mapa">Pistas</a>
+      <a href="/canales">Canales</a>
+      <a href="/sugerencias">Sugerencias</a>
+      <a href="/creditos">Créditos</a>
+    </nav>
+  </header>
+
+  <!-- MAPA DE FONDO -->
+  <div class="mapa-outer">
+    <img src="/img/mapa.jpg" alt="Mapa Mario Kart World" class="mapa-img">
+
+    <!-- BUSCADOR FLOTANTE -->
+    <div class="buscador-flotante">
+      <div class="buscador">
+        <input type="text" id="input-pista" placeholder="Buscar pista..." autocomplete="off">
+        <button id="btn-buscar">Buscar</button>
+      </div>
+      <div id="sugerencias-lista"></div>
+    </div>
+
+  </div>
+
+  <!-- MODAL DE VÍDEOS -->
+  <div class="modal" id="modal">
+    <div class="modal-contenido">
+      <div class="modal-header">
+        <h2 id="modal-titulo">Nombre de la pista</h2>
+        <button class="btn-cerrar" id="btn-cerrar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-videos" class="videos-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/mapa.js"></script>
+</body>
+</html>

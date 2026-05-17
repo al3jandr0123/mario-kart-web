@@ -1,0 +1,263 @@
+:root {
+  --azul-oscuro: #0d1b2a;
+  --azul-medio: #1b2d45;
+  --azul-acento: #4d66ff;
+  --blanco: #ffffff;
+  --gris-texto: #a0aec0;
+  --radio: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: sans-serif;
+}
+
+html, body {
+  min-height: 100vh;
+  background-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+/* ===== HEADER ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 40px;
+  background-color: var(--azul-medio);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--azul-acento);
+}
+
+header nav {
+  display: flex;
+  gap: 24px;
+}
+
+header nav a {
+  color: var(--gris-texto);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+header nav a:hover {
+  color: var(--blanco);
+}
+
+/* ===== MAIN ===== */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  color: var(--gris-texto);
+  margin-bottom: 36px;
+  font-size: 0.95rem;
+}
+
+/* ===== MODO DE JUEGO ===== */
+.modo-juego {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn-modo {
+  padding: 10px 24px;
+  background-color: var(--azul-medio);
+  color: var(--gris-texto);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-modo.activo {
+  background-color: var(--azul-acento);
+  color: var(--blanco);
+  border-color: var(--azul-acento);
+}
+
+/* ===== BUSCADOR ===== */
+.buscador {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.buscador input {
+  flex: 1;
+  padding: 14px 20px;
+  background-color: var(--azul-medio);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radio);
+  color: var(--blanco);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.buscador input:focus {
+  border-color: var(--azul-acento);
+}
+
+.buscador input::placeholder {
+  color: var(--gris-texto);
+}
+
+#btn-buscar {
+  padding: 14px 32px;
+  background-color: var(--azul-acento);
+  color: var(--blanco);
+  border: none;
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+#btn-buscar:hover {
+  opacity: 0.85;
+}
+
+/* ===== LOADING ===== */
+.loading {
+  text-align: center;
+  color: var(--gris-texto);
+  font-size: 0.95rem;
+  padding: 40px 0;
+}
+
+/* ===== CARD JUGADOR ===== */
+.card-jugador {
+  background-color: var(--azul-medio);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radio);
+  padding: 32px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.card-nombre {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.card-pais {
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.card-division {
+  background-color: var(--azul-acento);
+  color: var(--blanco);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ===== STATS ===== */
+.card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background-color: var(--azul-oscuro);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+}
+
+.stat-valor {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+.stat-etiqueta {
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+  margin-top: 4px;
+}
+
+/* ===== LINK PERFIL ===== */
+.ver-perfil {
+  display: inline-block;
+  color: var(--azul-acento);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.ver-perfil:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ===== ERROR ===== */
+.error {
+  color: #fc8181;
+  font-size: 0.95rem;
+  padding: 20px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .buscador {
+    flex-direction: column;
+  }
+
+  .card-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

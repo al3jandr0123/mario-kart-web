@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jugadores - Mario Kart World</title>
+  <link rel="stylesheet" href="/css/jugadores.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="/" class="logo"><span>MK</span> Web</a>
+    <nav>
+      <a href="/jugadores">Jugadores</a>
+      <a href="/mapa">Mapa</a>
+      <a href="/canales">Canales</a>
+      <a href="/creditos">Créditos</a>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main>
+    <h1>Búsqueda de jugadores</h1>
+    <p class="subtitulo">Consulta las estadísticas de cualquier jugador de MKWorld Lounge</p>
+
+    <!-- SELECTOR DE MODO -->
+    <div class="modo-juego">
+      <button class="btn-modo activo" data-modo="mkworld12p">12 Jugadores</button>
+      <button class="btn-modo" data-modo="mkworld24p">24 Jugadores</button>
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="buscador">
+      <input
+        type="text"
+        id="input-jugador"
+        placeholder="Introduce el nombre del jugador..."
+        autocomplete="off"
+      >
+      <button id="btn-buscar">Buscar</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="resultado"></div>
+
+  </main>
+
+  <script src="/js/jugadores.js"></script>
+</body>
+</html>
