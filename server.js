@@ -291,8 +291,19 @@ app.delete('/api/admin/canales/:id', soloAdmin, (req, res) => {
   fs.writeFileSync('./data/canales.json', JSON.stringify(canales, null, 2));
   res.json({ ok: true });
 });
+// ===== API PISTAS PÚBLICA =====
+app.get('/api/pistas', (req, res) => {
+  try {
+    const datos = fs.readFileSync('./data/pistas.json', 'utf-8');
+    res.json(JSON.parse(datos));
+  } catch (e) {
+    res.json([]);
+  }
+});
 
 // ===== ARRANCAR SERVIDOR =====
-app.listen(3000, () => {
-  console.log('Servidor en http://localhost:3000');
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log('Servidor en http://localhost:' + PORT);
 });
