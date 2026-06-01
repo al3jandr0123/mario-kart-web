@@ -54,10 +54,10 @@ inputPista.addEventListener('input', () => {
     const item = document.createElement('div');
     item.classList.add('sugerencia-item');
     item.textContent = nombre;
-    item.addEventListener('click', () => {
+    item.addEventListener('click', async () => {
       inputPista.value = nombre;
       sugerenciasLista.innerHTML = '';
-      mostrarPista(nombre);
+      await mostrarPista(nombre);
     });
     sugerenciasLista.appendChild(item);
   });
@@ -67,7 +67,7 @@ inputPista.addEventListener('input', () => {
 btnBuscar.addEventListener('click', buscar);
 inputPista.addEventListener('keydown', (e) => { if (e.key === 'Enter') buscar(); });
 
-function buscar() {
+async function buscar() {
   const texto = inputPista.value.trim();
   sugerenciasLista.innerHTML = '';
   if (!texto) return;
@@ -77,12 +77,12 @@ function buscar() {
   );
 
   if (encontrada) {
-    mostrarPista(encontrada);
+    await mostrarPista(encontrada);
   } else {
     const primera = nombresPistas.find(n =>
       n.toLowerCase().includes(texto.toLowerCase())
     );
-    if (primera) mostrarPista(primera);
+    if (primera) await mostrarPista(primera);
   }
 }
 
